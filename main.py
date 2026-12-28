@@ -296,7 +296,10 @@ def main():
     draw_island_and_lighthouse()
     draw_penguin()
     draw_extras()
-    out = os.path.join(os.path.dirname(os.path.abspath(__file__)), "output.png")
+    out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR") or os.path.dirname(
+        os.path.abspath(__file__))
+    os.makedirs(out_dir, exist_ok=True)
+    out = os.path.join(out_dir, "output.png")
     size = write_png(out)
     print(f"wrote {out} ({W}x{H}, {size} bytes)")
 
